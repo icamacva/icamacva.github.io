@@ -96,7 +96,7 @@ button,input,select{font:inherit}
           <rect x="0" y="0" width="86" height="50" rx="8" fill="#a0652f"/>
           <rect x="4" y="4" width="78" height="42" rx="6" fill="none" stroke="#7a4a24" stroke-width="2"/>
           <text x="43" y="21" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" fill="#fff">MOVIMIENTO</text>
-          <text x="43" y="39" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#ffe08a">0 %</text>
+          <text x="43" y="39" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#ffe08a" id="mov">0 %</text>
         </g>
         <g font-family="Baloo 2,sans-serif" font-weight="800" fill="#fff">
           <text class="z" x="300" y="80" font-size="26">z</text>
@@ -288,6 +288,7 @@ document.querySelectorAll('.menu .btn').forEach(b=>b.addEventListener('click',()
 
 function render(){
   const n=votes.length,faltan=Math.max(0,TOTAL-n);
+  $('#mov').textContent=Math.min(100,Math.round(n/TOTAL*100))+' %';
   $('#count').textContent=n===0?'Nadie ha votado aún. Muy de setos.':n+' de '+TOTAL+' han votado'+(faltan?' · faltan '+faltan+' por moverse':' · ¡milagro!');
   if(!n){$('#rows').innerHTML='<p class="empty">Cuando alguien vote, aquí verás cómo va cada menú.</p>';$('#platos').classList.add('hide');return}
   $('#rows').innerHTML=['navidad','eleccion'].map(k=>{
