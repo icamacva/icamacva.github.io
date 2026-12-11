@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Comida de Navidad de Los Setos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE: humor de grupo de amigos, cálido y vago, pero todo claro y fácil de votar.
+   IDEA: el cartel de un jardín: Los Setos, que no se mueven ni para votar.
+   PICTURE: un seto dormido con gorro de Papá Noel y acebo, roncando.
+   COLOUR and TYPE: verde seto profundo, verde hoja, rojo acebo; Baloo 2 + Nunito.
+   LAYOUT: cabecera con el seto, dos menús lado a lado, voto y recuento debajo. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ef,#0f1d13);--ink:light-dark(#15281a,#e8f1e4);--soft:light-dark(#4b6450,#a9bfa9);--card:light-dark(#ffffff,#16291b);--line:light-dark(#d5e3cf,#284a31);--hedge:#1f5a32;--leaf:#5fae4b;--red:#d7191f;--red2:light-dark(#c01219,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-bottom:clamp(10px,2vw,24px)}
+.place{margin:0 0 16px}
+.place img{height:44px;width:auto;display:block}
+.hero h1{font-size:clamp(60px,10vw,112px);font-weight:800;line-height:.9;letter-spacing:-.01em}
+.hero .kick{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.1;margin:6px 0 0;color:#ffe3e1}
+.hero p.txt{font-size:17px;max-width:34em;color:#ffe3e1;margin:14px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;white-space:nowrap}
+.tag b{color:#fff;font-size:17px}
+.pic{aspect-ratio:5/4;max-height:400px;width:100%}
+.pic svg{width:100%;height:100%;display:block}
+.z{animation:z 3.4s ease-in-out infinite;transform-box:fill-box}
+.z:nth-of-type(2){animation-delay:1.1s}.z:nth-of-type(3){animation-delay:2.2s}
+@keyframes z{0%{opacity:0;transform:translate(0,8px)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-22px)}}
+.row-h{height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64'%3E%3Cpath d='M0 64V34a22 22 0 0 1 30-14a26 26 0 0 1 46-4a24 24 0 0 1 44 16V64z' fill='%232b6e38'/%3E%3Ccircle cx='34' cy='30' r='9' fill='%235fae4b'/%3E%3Ccircle cx='62' cy='20' r='10' fill='%235fae4b'/%3E%3Ccircle cx='94' cy='30' r='8' fill='%235fae4b'/%3E%3Cpath d='M44 46q5 4 10 0M66 46q5 4 10 0' stroke='%2310301a' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x bottom/120px 64px}
+.hero .row-h{margin:0 calc(-1*max(5vw,16px))}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.pic{max-height:250px;order:-1}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="place"><img src="agatxao-blanco.png" alt="Agatxao Cooking Loft" width="135" height="44"></p>
+      <h1>Los Setos</h1>
+      <p class="kick">Comida de Navidad 2026</p>
+      <p class="txt">Hay dos menús encima de la mesa y hay que elegir uno. Ya sabemos que nos movemos menos que un seto, pero votar es un solo clic. Hasta un seto puede.</p>
+      <div class="tags">
+        <span class="tag">Los dos a <b>45 €</b></span>
+        <span class="tag">Bebida incluida en los dos</span>
+        <span class="tag">21 setos</span>
+      </div>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 400 320">
+        <defs>
+          <radialGradient id="lf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7cc45f"/><stop offset="1" stop-color="#2f7a3b"/></radialGradient>
+          <circle id="l" r="34" fill="url(#lf)"/>
+        </defs>
+        <circle cx="205" cy="175" r="150" fill="#fff1ef"/>
+        <circle cx="205" cy="175" r="150" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <ellipse cx="200" cy="292" rx="170" ry="16" fill="#8f0c12" opacity=".55"/>
+        <rect x="58" y="150" width="284" height="138" rx="40" fill="#2b6e38"/>
+        <use href="#l" x="80" y="170"/><use href="#l" x="125" y="140"/><use href="#l" x="175" y="125"/><use href="#l" x="225" y="125"/><use href="#l" x="275" y="140"/><use href="#l" x="320" y="170"/>
+        <use href="#l" x="78" y="235"/><use href="#l" x="322" y="235"/><use href="#l" x="110" y="262"/><use href="#l" x="290" y="262"/>
+        <rect x="90" y="165" width="220" height="115" rx="30" fill="#3d8a45"/>
+        <path d="M150 210q14 10 28 0M222 210q14 10 28 0" stroke="#10301a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="200" cy="246" rx="13" ry="9" fill="#10301a"/>
+        <ellipse cx="140" cy="232" rx="14" ry="8" fill="#e46a6a" opacity=".5"/><ellipse cx="260" cy="232" rx="14" ry="8" fill="#e46a6a" opacity=".5"/>
+        <path d="M150 128q60-110 135-30l-12 14q-55-45-110 28z" fill="#d7191f"/>
+        <path d="M150 128q60-110 135-30" stroke="#ff7a7a" stroke-width="5" fill="none" opacity=".6"/>
+        <rect x="132" y="118" width="160" height="26" rx="13" fill="#ffffff"/>
+        <circle cx="288" cy="104" r="16" fill="#ffffff"/>
+        <g transform="translate(96 168)"><path d="M0 0q-22-6-30 10 14-2 14 10 10-8 16 0z" fill="#1d5b2c"/><path d="M0 0q22-6 30 10-14-2-14 10-10-8-16 0z" fill="#1d5b2c"/><circle cx="-4" cy="-4" r="6" fill="#d7191f"/><circle cx="6" cy="-6" r="6" fill="#d7191f"/></g>
+        <g transform="translate(26 196) rotate(-6)">
+          <rect x="22" y="40" width="10" height="60" rx="3" fill="#7a4a24"/>
+          <rect x="0" y="0" width="86" height="50" rx="8" fill="#a0652f"/>
+          <rect x="4" y="4" width="78" height="42" rx="6" fill="none" stroke="#7a4a24" stroke-width="2"/>
+          <text x="43" y="21" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="12" fill="#fff">MOVIMIENTO</text>
+          <text x="43" y="39" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#ffe08a">0 %</text>
+        </g>
+        <g font-family="Baloo 2,sans-serif" font-weight="800" fill="#fff">
+          <text class="z" x="300" y="80" font-size="26">z</text>
+          <text class="z" x="318" y="56" font-size="32">z</text>
+          <text class="z" x="340" y="30" font-size="38">Z</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="row-h"></div>
+</header>
+
+<style>
+.menus .wrap>h2{font-size:clamp(28px,3.4vw,38px)}
+.lead{color:var(--soft);margin:8px 0 26px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.menu{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px clamp(18px,3vw,30px);display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.menu.on{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
+.menu{border-top:8px solid var(--red)}#m-eleccion{border-top-color:var(--hedge)}
+.menu h3{font-size:28px;font-weight:800}
+.sub{color:var(--soft);font-size:15px;margin:4px 0 0}
+.menu h4{font-family:"Baloo 2",sans-serif;color:var(--red2);font-size:17px;margin:20px 0 6px}
+.menu ul{margin:0;padding-left:20px}
+.menu li{margin:3px 0}
+.menu li small{color:var(--soft)}
+.plus{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--leaf) 14%,transparent);font-size:15px}
+.minus{margin:8px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--red) 10%,transparent);font-size:15px}
+.pick{margin-top:auto;padding-top:20px}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:800;cursor:pointer;background:var(--red);color:#fff;width:100%;font-size:17px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+.menu.on .btn{background:var(--hedge);color:#fff}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band menus">
+  <div class="wrap">
+    <h2>Los dos menús</h2>
+    <p class="lead">Léelos con calma, que hay tiempo. Luego pulsa el que prefieras y abajo guardas tu voto.</p>
+    <div class="grid">
+      <article class="menu" id="m-navidad">
+        <h3>Menú de Navidad</h3>
+        <p class="sub">El menú cerrado de Agatxao. Todo para todos.</p>
+        <h4>Entrantes</h4>
+        <ul>
+          <li>Surtido de ibéricos <small>(jamón y lomo)</small></li>
+          <li>Surtido de quesos</li>
+          <li>Mousse de foie</li>
+          <li>Croquetas de jamón, boletus y chipirón</li>
+          <li>Crujiente de gambón</li>
+        </ul>
+        <h4>Pescado</h4>
+        <ul><li>Bacalao dorao</li></ul>
+        <h4>Carne</h4>
+        <ul><li>Presa con parmentier de patata</li></ul>
+        <h4>Postre</h4>
+        <ul><li>Surtido de postres</li></ul>
+        <div class="pick"><button class="btn" data-m="navidad">Elijo este</button></div>
+      </article>
+      <article class="menu" id="m-eleccion">
+        <h3>Menú pescado o carne</h3>
+        <p class="sub">El otro menú cerrado de Agatxao. Entrantes para todos y el segundo a elegir.</p>
+        <h4>Entrantes</h4>
+        <ul>
+          <li>Surtido de ibéricos</li>
+          <li>Surtido de quesos</li>
+          <li>Chupito de salmorejo</li>
+          <li>Mini ensalada de guacamole con vinagreta de langostinos</li>
+          <li>Croquetas de jamón y boletus</li>
+          <li>Bacalao dorao</li>
+        </ul>
+        <h4>Segundo: uno a elegir</h4>
+        <ul>
+          <li>Bacalao asado al pil-pil con alioli negro</li>
+          <li>Solomillo de cerdo con salsa de boletus y compota de manzana</li>
+        </ul>
+        <h4>Postre</h4>
+        <ul><li>Surtido: tarta de queso, brownie de chocolate y hojaldre de manzana</li></ul>
+        <h4>Bodega</h4>
+        <ul><li>Dulce Eva, Solo Eva y Chacona Joven</li></ul>
+        <div class="pick"><button class="btn" data-m="eleccion">Elijo este</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.vote{background:color-mix(in srgb,var(--red) 11%,var(--bg));border-block:4px solid var(--red)}
+.vote .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.vote h2,.res h2{font-size:clamp(28px,3.4vw,38px)}
+form{display:grid;gap:14px;margin-top:18px;max-width:440px}
+label{font-weight:800;font-size:15px;display:grid;gap:6px}
+input,select{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
+.hint{margin:8px 0 0;font-size:17px;color:var(--soft);max-width:30em}
+.chosen{font-weight:800;font-size:18px;margin:12px 0 0}
+.chosen span{color:var(--red2)}
+.msg{min-height:1.5em;font-weight:700;color:var(--soft);margin:4px 0 0}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0;max-width:40em}
+.hide{display:none!important}
+@media(max-width:760px){.vote .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band vote" id="votar">
+  <div class="wrap">
+    <div>
+      <h2>Tu voto</h2>
+      <p class="hint">No hay que ir a ningún sitio: solo pulsar la opción, como buen seto que eres.</p>
+      <p class="chosen" id="chosen">Todavía no has elegido menú. Sube y pulsa «Elijo este».</p>
+      <form id="f" autocomplete="off">
+        <label>Tu nombre (o como te llamen en el grupo)
+          <input id="name" maxlength="30" required>
+        </label>
+        <label id="platoWrap" class="hide">Si gana este menú, ¿pescado o carne?
+          <select id="plato">
+            <option value="">Aún no lo sé</option>
+            <option>Bacalao al pil-pil</option>
+            <option>Solomillo de cerdo</option>
+          </select>
+        </label>
+        <button class="btn" id="save" type="submit" disabled>Guardar mi voto</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+    <div>
+      <p class="note">Un voto por persona. Puedes cambiarlo cuando quieras: vuelve, elige otro menú y guarda.</p>
+      <p class="note">Si cambias de móvil, escribe el mismo nombre y se actualiza tu voto en lugar de contar dos veces.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.res .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.count{font-weight:800;color:var(--soft)}
+.rows{display:grid;gap:18px;margin-top:22px}
+.row .lab{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:18px}
+.row .n{white-space:nowrap}
+.bar{height:26px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--red);transition:width .5s}
+.row.eleccion .bar i{background:var(--hedge)}
+.who{font-size:15px;color:var(--soft);margin:6px 0 0}
+.platos{margin-top:26px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.platos h3{font-size:20px}
+.platos ul{margin:8px 0 0;padding-left:20px}
+.empty{color:var(--soft);margin-top:18px}
+footer{padding:22px max(5vw,16px) 36px;color:#ffe3e1;background:var(--red);font-size:15px;font-weight:700;text-align:center}
+.foot-h{background-color:var(--bg)}
+footer b{display:block;font-family:"Baloo 2",sans-serif;font-size:30px;color:#fff;line-height:1.1}
+footer img{height:34px;width:auto;display:block;margin:0 auto 10px}
+.lg-d{display:none!important}
+:root[data-theme=dark] .lg-d{display:block!important}:root[data-theme=dark] .lg-l{display:none!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-d{display:block!important}:root:not([data-theme=light]) .lg-l{display:none!important}}
+</style>
+<section class="band res">
+  <div class="wrap">
+    <div class="top">
+      <h2>Así va la votación</h2>
+      <span class="count" id="count">Cargando votos…</span>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="platos hide" id="platos"><h3>Segundos que pedirían los del menú pescado o carne</h3><ul id="platosList"></ul></div>
+  </div>
+</section>
+<div class="row-h foot-h"></div>
+<footer><b>Los Setos</b>Navidad 2026 · Moviéndonos lo justo desde siempre<img src="agatxao-blanco.png" alt="Agatxao Cooking Loft" width="104" height="34" style="margin:16px auto 0"></footer>
+
+<script>
+{
+// Pega aquí la URL de tu Apps Script (termina en /exec). Ver README.md.
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbz7m9EqxOi_1V-_CCG_QvRrkUikYEbvmlNKyanwYf4PSUkpQ6e5dzetr31n_wJIB_o/exec';
+
+const $=s=>document.querySelector(s);
+const NAMES={navidad:'Menú de Navidad',eleccion:'Menú pescado o carne'};
+const TOTAL=21;
+let votes=[],sel=null,saving=false,loaded=false;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=t=>{$('#msg').textContent=t};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let myId=store.get('setos-id');
+if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9-]/gi,'').toLowerCase();store.set('setos-id',myId)}
+const n0=store.get('setos-name');if(n0)$('#name').value=n0;
+
+function choose(m){
+  sel=m;
+  document.querySelectorAll('.menu').forEach(el=>el.classList.toggle('on',el.id==='m-'+m));
+  document.querySelectorAll('.menu .btn').forEach(b=>b.textContent=b.dataset.m===m?'Elegido ✓':'Elijo este');
+  $('#chosen').innerHTML='Has elegido: <span>'+esc(NAMES[m])+'</span>';
+  $('#platoWrap').classList.toggle('hide',m!=='eleccion');
+  $('#save').disabled=!SCRIPT_URL;
+  msg('');
+}
+document.querySelectorAll('.menu .btn').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.m);$('#votar').scrollIntoView({behavior:'smooth',block:'start'})}));
+
+function render(){
+  const n=votes.length,faltan=Math.max(0,TOTAL-n);
+  $('#count').textContent=n===0?'Nadie ha votado aún. Muy de setos.':n+' de '+TOTAL+' han votado'+(faltan?' · faltan '+faltan+' por moverse':' · ¡milagro!');
+  if(!n){$('#rows').innerHTML='<p class="empty">Cuando alguien vote, aquí verás cómo va cada menú.</p>';$('#platos').classList.add('hide');return}
+  $('#rows').innerHTML=['navidad','eleccion'].map(k=>{
+    const vs=votes.filter(v=>v.menu===k),pct=Math.round(vs.length/n*100);
+    return '<div class="row '+k+'"><div class="lab"><span>'+esc(NAMES[k])+'</span><span class="n">'+vs.length+' voto'+(vs.length===1?'':'s')+' · '+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><p class="who">'+(vs.length?vs.map(v=>esc(v.name)).join(', '):'Ningún voto todavía')+'</p></div>';
+  }).join('');
+  const tally={};
+  votes.filter(v=>v.menu==='eleccion'&&v.plato).forEach(v=>{tally[v.plato]=(tally[v.plato]||0)+1});
+  const ks=Object.keys(tally).sort((a,b)=>tally[b]-tally[a]);
+  $('#platos').classList.toggle('hide',!ks.length);
+  $('#platosList').innerHTML=ks.map(p=>'<li>'+esc(p)+': '+tally[p]+'</li>').join('');
+}
+
+function apply(data,first){
+  if(!data||!data.ok)throw new Error('respuesta');
+  votes=Array.isArray(data.votes)?data.votes.filter(v=>v&&NAMES[v.menu]):[];
+  if(first&&data.mine&&NAMES[data.mine.menu]&&!sel){
+    choose(data.mine.menu);
+    if(data.mine.plato)$('#plato').value=data.mine.plato;
+    if(!$('#name').value)$('#name').value=data.mine.name||'';
+    $('#chosen').innerHTML='Tu voto actual: <span>'+esc(NAMES[data.mine.menu])+'</span>';
+  }
+  loaded=true;render();
+}
+
+async function load(first){
+  if(!SCRIPT_URL){$('#count').textContent='La votación aún no está conectada.';return}
+  try{
+    const r=await fetch(SCRIPT_URL+'?id='+encodeURIComponent(myId),{cache:'no-store'});
+    apply(await r.json(),first);
+  }catch(e){if(!loaded)$('#count').textContent='No se pueden cargar los votos ahora mismo. Prueba en un rato.'}
+}
+
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(saving)return;
+  const name=$('#name').value.trim();
+  if(!sel){msg('Primero elige un menú arriba.');return}
+  if(!name){msg('Pon tu nombre para saber quién vota.');return}
+  if(!SCRIPT_URL){msg('La votación aún no está conectada. Avisa a Nacho.');return}
+  saving=true;$('#save').disabled=true;msg('Guardando…');
+  try{
+    const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({id:myId,name,menu:sel,plato:sel==='eleccion'?$('#plato').value:''})});
+    const data=await r.json();
+    if(!data.ok)throw new Error(data.error||'error');
+    store.set('setos-name',name);
+    apply(data,false);
+    msg('¡Voto guardado! Ya puedes volver a no moverte.');
+  }catch(err){msg('No se ha podido guardar. Prueba otra vez en un momento.')}
+  saving=false;$('#save').disabled=false;
+});
+
+load(true);
+setInterval(()=>{if(!document.hidden)load(false)},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false)});
+}
+</script>
+</body>
+</html>
