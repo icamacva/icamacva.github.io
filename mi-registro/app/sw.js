@@ -1,6 +1,6 @@
 // Service worker: permite usar la app sin conexión en el navegador (iPhone / PWA).
 // Al publicar una versión nueva, cambia VERSION para que los móviles la descarguen.
-const VERSION = "mi-registro-v1.0.0";
+const VERSION = "mi-registro-v1.1.0";
 const FILES = [
   "./", "index.html", "privacidad.html", "manifest.webmanifest",
   "css/app.css",

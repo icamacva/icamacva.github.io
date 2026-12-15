@@ -4,7 +4,7 @@ import { isNative, setupNative, onBack, appVersion, shareFile } from "./platform
 import { buildReport } from "./report.js";
 import {
   DAY, nf1, fShort, fTime, fLong, esc, startOfDay, endOfDay, norm, franja, FRANJAS, dayLabel,
-  toLocalInput, toDateInput, fromDateInput, fileDate, groupAvg, avg, stats, uid, plural,
+  toLocalInput, toDateInput, fromDateInput, fileDate, groupAvg, groupAvgMulti, cleanEmos, avg, stats, uid, plural,
 } from "./util.js";
 
 const $ = (s) => document.querySelector(s);
@@ -34,7 +34,8 @@ function entryHTML(e) {
     <div class="body">
       <div class="meta">${fTime.format(e.ts)} · ${franja(e.ts)}</div>
       ${bits ? `<div class="where">${bits}</div>` : ""}
-      ${e.pens ? `<div class="thought">${esc(e.pens)}</div>` : (!bits ? `<div class="thought muted">Sin más detalles</div>` : "")}
+      ${e.pens ? `<div class="thought">${esc(e.pens)}</div>` : (!bits && !(e.emociones && e.emociones.length) ? `<div class="thought muted">Sin más detalles</div>` : "")}
+      ${e.emociones && e.emociones.length ? `<div class="emos">${e.emociones.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
     </div>
   </button>`;
 }
@@ -126,6 +127,7 @@ function renderGrafica() {
       <div class="chart" id="chart"><div class="tip" id="tip"></div></div></div>`;
   }
   html += barsHTML("Según el momento del día", groupAvg(list, (e) => franja(e.ts), FRANJAS));
+  html += barsHTML("Según la emoción", groupAvgMulti(list, (e) => e.emociones), 8);
   html += barsHTML("Según dónde estabas", groupAvg(list, (e) => e.donde), 8);
   html += barsHTML("Según con quién estabas", groupAvg(list, (e) => e.quien), 8);
   el.innerHTML = html;
@@ -264,6 +266,47 @@ for (const f of ["donde", "quien"]) {
   });
   $("#f-" + f).addEventListener("input", () => renderChips(f));
 }
+/* Emociones: etiquetas libres, varias por registro */
+let emos = [];
+function emoSuggestions() {
+  const m = new Map();
+  for (const e of memory) for (const v of e.emociones || []) {
+    const k = norm(v); if (!k) continue;
+    if (!m.has(k)) m.set(k, { v, n: 0 }); m.get(k).n++;
+  }
+  const have = new Set(emos.map(norm));
+  return [...m.entries()].filter(([k]) => !have.has(k)).sort((a, b) => b[1].n - a[1].n).slice(0, 10).map(([, x]) => x.v);
+}
+function renderEmos() {
+  $("#emoTags").innerHTML = emos.map((e, i) => `<span class="tag">${esc(e)}<button type="button" data-i="${i}" aria-label="Quitar ${esc(e)}">×</button></span>`).join("");
+  $("#c-emo").innerHTML = emoSuggestions().map((v) => `<button type="button" class="chip" data-v="${esc(v)}">+ ${esc(v)}</button>`).join("");
+}
+function addEmo(raw) {
+  const parts = String(raw || "").split(/[,;\n]/);
+  emos = cleanEmos(emos.concat(parts));
+  renderEmos();
+}
+function flushEmoInput() {
+  const input = $("#f-emo");
+  if (input.value.trim()) { addEmo(input.value); input.value = ""; }
+}
+$("#emoAdd").addEventListener("click", () => { flushEmoInput(); $("#f-emo").focus(); });
+$("#f-emo").addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter") { ev.preventDefault(); flushEmoInput(); }
+});
+$("#f-emo").addEventListener("input", (ev) => {
+  const v = ev.target.value;
+  if (/[,;]/.test(v)) { const i = Math.max(v.lastIndexOf(","), v.lastIndexOf(";")); addEmo(v.slice(0, i)); ev.target.value = v.slice(i + 1).trimStart(); }
+});
+$("#emoTags").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-i]"); if (!b) return;
+  emos.splice(+b.dataset.i, 1); renderEmos();
+});
+$("#c-emo").addEventListener("click", (ev) => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  addEmo(b.dataset.v);
+});
+
 function openEntry(id) {
   editing = id ? memory.find((e) => e.id === id) : null;
   $("#sheetTitle").textContent = editing ? "Editar registro" : "Nuevo registro";
@@ -277,6 +320,9 @@ function openEntry(id) {
   rate.querySelectorAll("button").forEach((x) => x.classList.toggle("on", nota !== null && +x.dataset.n === nota));
   $("#rateErr").classList.remove("on");
   renderChips("donde"); renderChips("quien");
+  emos = editing ? cleanEmos(editing.emociones) : [];
+  $("#f-emo").value = "";
+  renderEmos();
   openLayer("#sheetWrap");
   $("#form").scrollTop = 0;
 }
@@ -289,6 +335,7 @@ document.addEventListener("click", (ev) => {
 $("#form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   if (nota === null) { $("#rateErr").classList.add("on"); $("#rateErr").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+  flushEmoInput();
   const tsVal = $("#f-ts").value;
   let ts = tsVal ? new Date(tsVal).getTime() : Date.now();
   if (isNaN(ts)) ts = Date.now();
@@ -298,6 +345,7 @@ $("#form").addEventListener("submit", async (ev) => {
     quien: $("#f-quien").value.trim(),
     pens: $("#f-pens").value.trim(),
     desp: $("#f-desp").value.trim(),
+    emociones: emos.slice(),
     nota,
     updated: Date.now(),
   };
@@ -433,7 +481,7 @@ $("#restoreFile").addEventListener("change", async (ev) => {
     const data = JSON.parse(await f.text());
     if (!data || data.app !== "stimulo-mi-registro" || !Array.isArray(data.entries)) throw new Error("formato");
     const valid = data.entries.filter((e) => e && typeof e.id === "string" && Number.isFinite(e.ts) && Number.isInteger(e.nota) && e.nota >= 0 && e.nota <= 10)
-      .map((e) => ({ id: e.id, ts: e.ts, donde: String(e.donde || ""), quien: String(e.quien || ""), pens: String(e.pens || ""), desp: String(e.desp || ""), nota: e.nota, created: e.created || e.ts, updated: e.updated || e.ts }));
+      .map((e) => ({ id: e.id, ts: e.ts, donde: String(e.donde || ""), quien: String(e.quien || ""), pens: String(e.pens || ""), desp: String(e.desp || ""), emociones: cleanEmos(e.emociones), nota: e.nota, created: e.created || e.ts, updated: e.updated || e.ts }));
     const known = new Set(memory.map((e) => e.id));
     const nuevos = valid.filter((e) => !known.has(e.id));
     if (!nuevos.length) { toast("Esa copia no tiene registros nuevos"); return; }

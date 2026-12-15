@@ -64,6 +64,38 @@ export function groupAvg(list, keyFn, order) {
   return arr;
 }
 
+// Igual que groupAvg, pero cada registro puede tener varias etiquetas (p. ej. emociones).
+export function groupAvgMulti(list, keysFn) {
+  const m = new Map();
+  for (const e of list) {
+    const seen = new Set();
+    for (const raw of keysFn(e) || []) {
+      const k = norm(raw);
+      if (!k || seen.has(k)) continue;
+      seen.add(k);
+      if (!m.has(k)) m.set(k, { label: String(raw).trim(), sum: 0, n: 0 });
+      const g = m.get(k); g.sum += e.nota; g.n++;
+    }
+  }
+  return [...m.values()].map((g) => ({ ...g, avg: g.sum / g.n }))
+    .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, "es"));
+}
+
+// Limpia la lista de emociones de un registro.
+export function cleanEmos(arr) {
+  if (!Array.isArray(arr)) return [];
+  const out = [], seen = new Set();
+  for (const v of arr) {
+    let s = String(v == null ? "" : v).trim().replace(/\s+/g, " ").slice(0, 40);
+    s = s.charAt(0).toLocaleUpperCase("es") + s.slice(1);   // «miedo» y «Miedo» se ven igual
+    const k = norm(s);
+    if (!k || seen.has(k)) continue;
+    seen.add(k); out.push(s);
+    if (out.length >= 12) break;
+  }
+  return out;
+}
+
 export const avg = (list) => (list.length ? list.reduce((s, e) => s + e.nota, 0) / list.length : null);
 
 // Estadísticas de la pantalla de inicio. list: ordenada de más nueva a más antigua.

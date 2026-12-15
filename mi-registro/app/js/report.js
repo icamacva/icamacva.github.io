@@ -1,5 +1,5 @@
 // Informe en PDF para la psicóloga (jsPDF, todo se genera en el móvil).
-import { DAY, nf1, fLong, fTime, fNum, fShort, startOfDay, franja, FRANJAS, groupAvg, avg, daysBetween, plural, fileDate, norm } from "./util.js";
+import { DAY, nf1, fLong, fTime, fNum, fShort, startOfDay, franja, FRANJAS, groupAvg, groupAvgMulti, avg, daysBetween, plural, fileDate, norm } from "./util.js";
 
 // Paleta de Stímulo
 const C = {
@@ -174,6 +174,7 @@ export async function buildReport({ entries, period, includeTexts, nombre, psico
     y += 5;
   };
   bars("Según el momento del día", groupAvg(entries, (e) => franja(e.ts), FRANJAS));
+  bars("Según la emoción", groupAvgMulti(entries, (e) => e.emociones));
   bars("Según dónde estaba", groupAvg(entries, (e) => e.donde));
   bars("Según con quién estaba", groupAvg(entries, (e) => e.quien));
 
@@ -187,7 +188,8 @@ export async function buildReport({ entries, period, includeTexts, nombre, psico
       fill(C.tint); doc.roundedRect(PAGE.m, y, 11, 5.6, 1.5, 1.5, "F");
       font(9.5, true, C.strong); T(String(e.nota), PAGE.m + 5.5, y + 4, { align: "center" });
       font(9.5, false, C.ink);
-      const where = [e.donde, e.quien].map(clean).filter(Boolean).join(" · ");
+      const emo = (e.emociones || []).map(clean).filter(Boolean).join(", ");
+      const where = [e.donde, e.quien, emo].map(clean).filter(Boolean).join(" · ");
       T(fit(`${fNum.format(e.ts)}, ${fTime.format(e.ts)} (${franja(e.ts).toLowerCase()})${where ? " — " + where : ""}`, CW - 14), PAGE.m + 14, y + 4);
       y += 7;
     }
@@ -233,7 +235,8 @@ export async function buildReport({ entries, period, includeTexts, nombre, psico
     const lines = Math.max(...cells.map((c) => c.length));
     const rowH = Math.max(9, lines * lh(9) + 4);
     const hasT = includeTexts && (clean(e.pens) || clean(e.desp));
-    if (ensure(rowH + (hasT ? 12 : 0))) tableHead();
+    const em = (e.emociones || []).map(clean).filter(Boolean);
+    if (ensure(rowH + (hasT ? 12 : 0) + (em.length ? 6 : 0))) tableHead();
     if (idx % 2 === 0) { fill(C.tint); doc.rect(PAGE.m, y - 1, CW, rowH + (hasT ? 0 : 0), "F"); }
     let x = PAGE.m;
     cells.forEach((c, i) => {
@@ -246,6 +249,15 @@ export async function buildReport({ entries, period, includeTexts, nombre, psico
     fill(C.white); stroke(C.brand, 0.35); doc.roundedRect(nx - 6, y + 0.3, 12, 6, 1.6, 1.6, "FD");
     font(10, true, C.strong); T(String(e.nota), nx, y + 4.6, { align: "center" });
     y += rowH;
+    if (em.length) {
+      font(9, false, C.ink);
+      const lines = doc.splitTextToSize(em.join(", "), CW - 30);
+      if (ensure(lines.length * lh(9) + 3)) tableHead();
+      font(8, true, C.strong); T("Emociones", PAGE.m + 4, y + 3);
+      font(9, false, C.ink);
+      lines.forEach((ln, j) => T(ln, PAGE.m + 24, y + 3 + j * lh(9)));
+      y += Math.max(4.6, lines.length * lh(9)) + 1.5;
+    }
     if (hasT) {
       if (clean(e.pens)) textBlock("Qué pensó", e.pens);
       if (clean(e.desp)) textBlock("Qué pasó después", e.desp);
