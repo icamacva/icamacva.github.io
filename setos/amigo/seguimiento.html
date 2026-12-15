@@ -44,7 +44,7 @@ h2{font-size:26px}
   <div class="wrap">
     <h1>Seguimiento del seto invisible</h1>
     <p>Quién ha abierto ya su sobre secreto. Aquí no se ve a quién le ha tocado a nadie.</p>
-    <div class="big"><b id="n">0</b><span id="txt">de 24 setos ya saben a quién regalar</span></div>
+    <div class="big"><b id="n">0</b><span id="txt">de 22 setos ya saben a quién regalar</span></div>
     <div class="bar"><i id="bar"></i></div>
   </div>
   <div class="row-h"></div>
@@ -60,7 +60,7 @@ h2{font-size:26px}
 <script>
 {
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbz7m9EqxOi_1V-_CCG_QvRrkUikYEbvmlNKyanwYf4PSUkpQ6e5dzetr31n_wJIB_o/exec';
-const NAMES=["Nacho","Lara","Jesús","Jaime","Juan","Kike","Mayte","Siro","Yoli","Javi","Elena","Viri","Sheila","Angélica","Lola","José Miguel","Reme","Tito","Surdi","Alicia","Tinoco","Fran","Sara","Juanen"];
+const NAMES=["Nacho","Lara","Jaime","Juan","Kike","Mayte","Yoli","Javi","Elena","Viri","Sheila","Angélica","Lola","José Miguel","Reme","Tito","Surdi","Alicia","Tinoco","Fran","Sara","Juanen"];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(map){
@@ -68,7 +68,7 @@ function render(map){
   const pend=NAMES.filter(n=>!map[n]);
   $('#n').textContent=done.length;
   $('#bar').style.width=(done.length/NAMES.length*100)+'%';
-  $('#h').textContent=pend.length?'Faltan por moverse: '+pend.length:'¡Los 24 setos se han movido!';
+  $('#h').textContent=pend.length?'Faltan por moverse: '+pend.length:'¡Los 22 setos se han movido!';
   $('#msg').textContent='';
   $('#grid').innerHTML=[...pend,...done].map(n=>'<div class="p'+(map[n]?' ok':'')+'"><i>'+(map[n]?'✓':'z')+'</i><div>'+esc(n)+(map[n]?'<small>'+esc(map[n])+'</small>':'<small>Sigue dormido</small>')+'</div></div>').join('');
 }
