@@ -30,18 +30,22 @@ window.APPS = [
     ],
     features: [
       "Registro rápido, sin opciones impuestas: escribes con tus palabras",
+      "Apunta las emociones que sentiste, con tus propias palabras",
       "Gráfica de cómo te has sentido a lo largo del tiempo",
       "Informe en PDF detallado para tu psicóloga",
       "Tus datos se guardan solo en tu móvil: sin cuentas ni servidores",
       "Copia de seguridad para cambiar de teléfono",
     ],
-    version: "1.0",
-    updated: "2026-11-18",
-    changelog: ["Primera versión de prueba."],
+    version: "1.1",
+    updated: "2026-12-15",
+    changelog: [
+      "Nuevo: en cada registro puedes apuntar las emociones que sentiste, con tus palabras y varias si hace falta.",
+      "Las emociones aparecen también en la gráfica y en el informe PDF.",
+    ],
     android: {
-      apk: "descargas/MiRegistro-Stimulo-1.0.apk",
+      apk: "descargas/MiRegistro-Stimulo-1.1.apk",
       size: "5,6 MB",
-      sha256: "7e75c2b34a66db6b487bdb5ac43b18a01c07a051116bc6019fd3c9379cd6a71d",
+      sha256: "cdf9b80fca1312d7e953405b7ced35816d4209caa2ad0ffd359ec9a8467d6ae4",
       play: "",                                      // enlace de Google Play cuando esté publicada
     },
     ios: {
